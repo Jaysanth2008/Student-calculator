@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Report Card</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f4f4f4;
+            border-radius: 10px;
+        }
+
+        .cutoff {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+
+</head>
+<body>
+<div class="container">
+    <h2>Report Card</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="roll" placeholder="Roll No">
+    <input type="number" id="maths" placeholder="Maths Marks">
+    <input type="number" id="physics" placeholder="Physics Marks">
+    <input type="number" id="chemistry" placeholder="Chemistry Marks">
+
+    <button onclick="generateReport()">Generate</button>
+
+    <div class="result" id="output"></div>
+</div>
+<script>
+    function generateReport()
+    {
+        let student={
+            name:document.getElementById("name").value,
+            roll:document.getElementById("roll").value,
+            maths:Number(document.getElementById("maths").value),
+            physics:Number(document.getElementById("physics").value),
+            chemistry:Number(document.getElementById("chemistry").value),
+         total()
+        {
+            return this.maths+this.physics+this.chemistry;
+        },
+         average()
+        {
+            return (this.total()/3).toFixed(2);
+        },
+        cutoff()
+        {
+            return this.maths+(this.physics/2)+(this.chemistry/2);
+        }
+    };
+    document.getElementById("output").innerHTML=
+    "Name:"+student.name+"<br>"+
+    "Roll no:"+student.roll+"<br>"+
+    "Maths:"+student.maths+"<br>"+
+    "Physics:"+student.physics+"<br>"+
+    "Chemistry:"+student.chemistry+"<br>"+
+    "Total: " + student.total() + "<br>" +
+    "Average: " + student.average() + "<br>" +
+    "Cutoff: " + student.cutoff();
+    }
+</script>
